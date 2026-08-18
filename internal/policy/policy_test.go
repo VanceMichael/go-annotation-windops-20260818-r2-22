@@ -201,6 +201,7 @@ func TestRetryOnlyReturnsUncommittedSteps(t *testing.T) {
 }
 func TestQueryCountRequiresSameFilters(t *testing.T) {
 	ctx := baseline()
+	check(t).allowed(EvaluateQueryFilterAndCountMatch(ctx))
 	ctx.Metadata["count_region"] = "west"
 	checkDenied(t, "query_filter_mismatch").denied(EvaluateQueryFilterAndCountMatch(ctx))
 }

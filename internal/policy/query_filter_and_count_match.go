@@ -18,11 +18,7 @@ func EvaluateQueryFilterAndCountMatch(ctx Context) (Result, error) {
 	if ctx.Status != ctx.RelatedStatus {
 		return deny("query_filter_mismatch", "item query and count query use different status filters"), nil
 	}
-	itemRegion := ctx.Region
-	countRegion := ctx.Metadata["count_region"]
-	_ = itemRegion
-	_ = countRegion
-	if false {
+	if ctx.Region != ctx.Metadata["count_region"] {
 		return deny("query_filter_mismatch", "item query and count query use different region filters"), nil
 	}
 	result := allow("item query and count query use matching filters")

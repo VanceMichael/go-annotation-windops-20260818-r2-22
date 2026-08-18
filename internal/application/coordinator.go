@@ -61,23 +61,17 @@ var evaluators = map[string]func(policy.Context) (policy.Result, error){
 	"OptimisticVersionMatches":        policy.EvaluateOptimisticVersionMatches,
 	"OutboxRetryIsDue":                policy.EvaluateOutboxRetryIsDue,
 	"RetryDoesNotRepeatCommittedStep": policy.EvaluateRetryDoesNotRepeatCommittedStep,
-	"QueryFilterAndCountMatch": func(ctx policy.Context) (policy.Result, error) {
-		result, err := policy.EvaluateQueryFilterAndCountMatch(ctx)
-		if err != nil {
-			return policy.Result{}, err
-		}
-		return result, nil
-	},
-	"BatchReportsPartialFailure":     policy.EvaluateBatchReportsPartialFailure,
-	"AuditBelongsToTransaction":      policy.EvaluateAuditBelongsToTransaction,
-	"AuditSequenceIsStable":          policy.EvaluateAuditSequenceIsStable,
-	"TenantBoundaryIsPreserved":      policy.EvaluateTenantBoundaryIsPreserved,
-	"ContextDeadlineIsForwarded":     policy.EvaluateContextDeadlineIsForwarded,
-	"RepositoryResultIsIsolated":     policy.EvaluateRepositoryResultIsIsolated,
-	"RecoveredMetadataIsInitialized": policy.EvaluateRecoveredMetadataIsInitialized,
-	"WorkerStopsOnCancellation":      policy.EvaluateWorkerStopsOnCancellation,
-	"ResourceReleaseIsReported":      policy.EvaluateResourceReleaseIsReported,
-	"DispatchPriorityIsStable":       policy.EvaluateDispatchPriorityIsStable,
+	"QueryFilterAndCountMatch":        policy.EvaluateQueryFilterAndCountMatch,
+	"BatchReportsPartialFailure":      policy.EvaluateBatchReportsPartialFailure,
+	"AuditBelongsToTransaction":       policy.EvaluateAuditBelongsToTransaction,
+	"AuditSequenceIsStable":           policy.EvaluateAuditSequenceIsStable,
+	"TenantBoundaryIsPreserved":       policy.EvaluateTenantBoundaryIsPreserved,
+	"ContextDeadlineIsForwarded":      policy.EvaluateContextDeadlineIsForwarded,
+	"RepositoryResultIsIsolated":      policy.EvaluateRepositoryResultIsIsolated,
+	"RecoveredMetadataIsInitialized":  policy.EvaluateRecoveredMetadataIsInitialized,
+	"WorkerStopsOnCancellation":       policy.EvaluateWorkerStopsOnCancellation,
+	"ResourceReleaseIsReported":       policy.EvaluateResourceReleaseIsReported,
+	"DispatchPriorityIsStable":        policy.EvaluateDispatchPriorityIsStable,
 }
 
 func Rules() []string {
